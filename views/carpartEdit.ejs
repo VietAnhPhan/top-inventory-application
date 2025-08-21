@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%=title%>
+    </title>
+</head>
+
+<body>
+    <h1>
+        <%=title%>
+    </h1>
+    <a href="/car-part/all">Back to list</a>
+    <form action="/car-part/update" method="post">
+        <input type="number" name="carpartID" value="<%=carpart.id%>" hidden="true">
+        <label for="car-part">Car part: </label>
+        <input type="text" id="car-part" name="car_part" value="<%=carpart.category%>">
+        <br>
+        <label for="car-part__description">Description:</label>
+        <textarea name="car_partDescription" id="car-part__description"><%=carpart.description%></textarea>
+        <br>
+        <button type="submit">Update car part</button>
+    </form>
+</body>
+
+</html>
