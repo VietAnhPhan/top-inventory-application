@@ -1,11 +1,27 @@
 const pool = require("./pool");
 
-async function getCarparts() {
+async function getCarpartsWithItems() {
   const { rows } = await pool.query(
-    "SELECT c_p_c.category, c_p_i.item FROM car_parts_categories AS c_p_c LEFT JOIN car_parts_items AS c_p_i ON c_p_c.id = c_p_i.category_id"
+    "SELECT c_p_c.id, c_p_c.category, c_p_i.item FROM car_parts_categories AS c_p_c LEFT JOIN car_parts_items AS c_p_i ON c_p_c.id = c_p_i.category_id ORDER BY c_p_c.created_at ASC"
   );
 
   return rows;
 }
 
-module.exports = { getCarparts };
+async function getCartpartByID(id) {
+  const { rows } = await pool.query(
+    "SELECT category, description, created_at FROM car_parts_categories WHERE id = ($1)",
+    [id]
+  );
+
+  return rows[0];
+}
+
+async function createCarpart(carpart) {
+  await pool.query(
+    "INSERT INTO car_parts_categories (category, description) VALUES (($1), ($2))",
+    [carpart.category, carpart.description]
+  );
+}
+
+module.exports = { getCarpartsWithItems, createCarpart, getCartpartByID };

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%=title%>
+    </title>
+</head>
+
+<body>
+    <h1>
+        <%=title%>
+    </h1>
+    <form action="/car-part/create" method="post">
+        <label for="car-part">Car part: </label>
+        <input type="text" id="car-part" name="car_part">
+        <br>
+        <label for="car-part__description">Description:</label>
+        <textarea name="car_partDescription" id="car-part__description"></textarea>
+        <br>
+        <button type="submit">Create new car part</button>
+    </form>
+</body>
+
+</html>

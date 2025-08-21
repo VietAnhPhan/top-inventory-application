@@ -6,7 +6,7 @@ async function getCarparts(req, res) {
 }
 
 async function getCarpartsWithItems(req, res) {
-  const categoriesWithItems = await db.getCarparts();
+  const categoriesWithItems = await db.getCarpartsWithItems();
   console.log(categoriesWithItems);
   res.render("index", {
     title: "Car Parts",

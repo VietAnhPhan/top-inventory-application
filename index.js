@@ -1,12 +1,19 @@
-const { configDotenv } = require("dotenv");
-configDotenv();
+require("dotenv").config();
+
+const path = require("node:path");
 
 const express = require("express");
 const indexController = require("./controllers/indexController");
+const carpartRouter = require("./routes/carpartRouter");
 
 const app = express();
 
 app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "views"));
+app.use(express.urlencoded({ extended: true }));
+
+app.use("/car-part", carpartRouter);
+
 app.get("/", indexController.getCarpartsWithItems);
 
 app.listen(process.env.APP_PORT, () =>

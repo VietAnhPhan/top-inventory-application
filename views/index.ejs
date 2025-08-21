@@ -13,10 +13,13 @@
     <h1>
         <%=title%>
     </h1>
+    <a href="/car-part/create">create new car part</a>
     <ul>
         <% categoriesWithItems.forEach(category=> { %>
             <li>
-                <%=category.category %>: <%=category.item %>
+                <a href="/car-part/<%=category.id%>">
+                    <%=category.category %>
+                </a>: <%=category.item %>
             </li>
             <%}); %>
     </ul>
