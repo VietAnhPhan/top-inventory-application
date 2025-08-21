@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%=title%>
+    </title>
+</head>
+
+<body>
+    <h1>
+        <%=title%>
+    </h1>
+    <a href="/car-part-item/create">Create new car part item</a> |
+    <a href="/">Back to home</a>
+    <ul>
+        <% carpartItems.forEach(carpartItem=> { %>
+            <li>
+                <a href="/car-part-item/<%=carpartItem.id%>">
+                    <%=carpartItem.item %>
+                </a>
+                <form action="/car-part-item/delete/" method="post">
+                    <input type="number" value="<%=carpartItem.id%>" hidden="true" name="carpartItemID">
+                    <button type="submit">Delete</button>
+                </form>
+
+                <a href="/car-part-item/edit/<%=carpartItem.id%>">Edit</a>
+
+            </li>
+            <%}); %>
+    </ul>
+</body>
+
+</html>

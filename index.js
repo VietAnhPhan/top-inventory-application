@@ -5,6 +5,7 @@ const path = require("node:path");
 const express = require("express");
 const indexController = require("./controllers/indexController");
 const carpartRouter = require("./routes/carpartRouter");
+const carpartItemRouter = require("./routes/carpartItemRouter");
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/car-part", carpartRouter);
+app.use("/car-part-item", carpartItemRouter);
 
 app.get("/", indexController.getCarpartsWithItems);
 

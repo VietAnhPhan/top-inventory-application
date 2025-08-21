@@ -17,11 +17,10 @@ async function getCartpartByID(id) {
   return rows[0];
 }
 
-async function createCarpart(carpart) {
-  await pool.query(
-    "INSERT INTO car_parts_categories (category, description) VALUES (($1), ($2))",
-    [carpart.category, carpart.description]
-  );
+async function getAllCarpartsItems() {
+  const { rows } = await pool.query("SELECT * FROM car_parts_items");
+
+  return rows;
 }
 
 async function getAllCarparts() {
@@ -30,6 +29,22 @@ async function getAllCarparts() {
   );
 
   return rows;
+}
+
+async function getCarpartItemByID(id) {
+  const { rows } = await pool.query(
+    "SELECT item.id, item.item, category.category, item.description, item.created_at, item.is_active FROM car_parts_items AS item INNER JOIN car_parts_categories AS category ON item.category_id = category.id WHERE item.id = ($1)",
+    [id]
+  );
+
+  return rows[0];
+}
+
+async function createCarpart(carpart) {
+  await pool.query(
+    "INSERT INTO car_parts_categories (category, description) VALUES (($1), ($2))",
+    [carpart.category, carpart.description]
+  );
 }
 
 async function deleteCarpartByID(id) {
@@ -50,4 +65,6 @@ module.exports = {
   getAllCarparts,
   deleteCarpartByID,
   updateCarpartByID,
+  getAllCarpartsItems,
+  getCarpartItemByID,
 };
