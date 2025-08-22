@@ -41,7 +41,7 @@ async function getAllCarparts() {
 
 async function getCarpartItemByID(id) {
   const { rows } = await pool.query(
-    "SELECT item.id, item.item, category.category, item.description, item.created_at, item.is_active FROM car_parts_items AS item INNER JOIN car_parts_categories AS category ON item.category_id = category.id WHERE item.id = ($1)",
+    "SELECT item.id, category.id AS category_id, item.item, category.category, item.description, item.created_at, item.is_active FROM car_parts_items AS item INNER JOIN car_parts_categories AS category ON item.category_id = category.id WHERE item.id = ($1)",
     [id]
   );
 
@@ -73,6 +73,32 @@ async function updateCarpartByID(carpart) {
   );
 }
 
+async function updateCarpartItemByID(carpartItem) {
+  await pool.query(
+    "UPDATE car_parts_items SET category_id = ($1), item = ($2), description = ($3)  WHERE id = ($4)",
+    [
+      carpartItem.category_id,
+      carpartItem.item,
+      carpartItem.description,
+      carpartItem.id,
+    ]
+  );
+}
+
+async function deleteCarpartItemByID(id) {
+  await pool.query(
+    "UPDATE car_parts_items SET is_active = false WHERE id = ($1)",
+    [id]
+  );
+}
+
+async function restoreCarpartItemByID(id) {
+  await pool.query(
+    "UPDATE car_parts_items SET is_active = true WHERE id = ($1)",
+    [id]
+  );
+}
+
 module.exports = {
   getCarpartsWithItems,
   createCarpart,
@@ -84,4 +110,7 @@ module.exports = {
   getCarpartItemByID,
   createCarpartItem,
   getAllCarpartCategories,
+  updateCarpartItemByID,
+  deleteCarpartItemByID,
+  restoreCarpartItemByID,
 };

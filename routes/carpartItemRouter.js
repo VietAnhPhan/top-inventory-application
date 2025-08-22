@@ -5,6 +5,24 @@ const carpartItemsRouter = Router();
 
 carpartItemsRouter.get("/all", carpartItemsController.getAllCarpartsItems);
 
+carpartItemsRouter.get(
+  "/edit/:id",
+  carpartItemsController.editcarpartItemByIDGet
+);
+carpartItemsRouter.post(
+  "/update/",
+  carpartItemsController.updatecarpartItemByID
+);
+carpartItemsRouter.post(
+  "/delete/",
+  carpartItemsController.deletecarpartItemByID
+);
+
+carpartItemsRouter.post(
+  "/restore/",
+  carpartItemsController.restoreCarpartItemByID
+);
+
 carpartItemsRouter.get("/create", carpartItemsController.createCarpartItemGet);
 
 carpartItemsRouter.post(

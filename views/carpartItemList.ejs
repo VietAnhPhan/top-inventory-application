@@ -15,22 +15,40 @@
     </h1>
     <a href="/car-part-item/create">Create new car part item</a> |
     <a href="/">Back to home</a>
-    <ul>
-        <% carpartItems.forEach(carpartItem=> { %>
-            <li>
-                <a href="/car-part-item/<%=carpartItem.id%>">
-                    <%=carpartItem.item %>
-                </a>
-                <form action="/car-part-item/delete/" method="post">
-                    <input type="number" value="<%=carpartItem.id%>" hidden="true" name="carpartItemID">
-                    <button type="submit">Delete</button>
-                </form>
+    <% const activeItems=carpartItems.filter(carpartItem=> carpartItem.is_active===true)
 
-                <a href="/car-part-item/edit/<%=carpartItem.id%>">Edit</a>
+        const deletedItems=carpartItems.filter(carpartItem=> carpartItem.is_active===false)
+        %>
+        <ul>
+            <% activeItems.forEach(carpartItem=> { %>
+                <li>
+                    <a href="/car-part-item/<%=carpartItem.id%>">
+                        <%=carpartItem.item %>
+                    </a>
+                    <form action="/car-part-item/delete/" method="post">
+                        <input type="number" value="<%=carpartItem.id%>" hidden="true" name="id">
+                        <button type="submit">Delete</button>
+                    </form>
 
-            </li>
-            <%}); %>
-    </ul>
+                    <a href="/car-part-item/edit/<%=carpartItem.id%>">Edit</a>
+
+                </li>
+                <%}); %>
+        </ul>
+        <hr>
+        <ul>
+            <% deletedItems.forEach(carpartItem=> { %>
+                <li>
+                    <a href="/car-part-item/<%=carpartItem.id%>">
+                        <%=carpartItem.item %>
+                    </a>
+                    <form action="/car-part-item/restore/" method="post">
+                        <input type="number" value="<%=carpartItem.id%>" hidden="true" name="id">
+                        <button type="submit">Restore</button>
+                    </form>
+                </li>
+                <%}); %>
+        </ul>
 </body>
 
 </html>

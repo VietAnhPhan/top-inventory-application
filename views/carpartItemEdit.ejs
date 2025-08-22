@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%=title%>
+    </title>
+</head>
+
+<body>
+    <h1>
+        <%=title%>
+    </h1>
+    <a href="/car-part-item/all">Back to list</a>
+    <form action="/car-part-item/update" method="post">
+        <input type="number" name="id" value="<%=carpartItem.id%>" hidden="true">
+
+        <label for="categories">Category: </label>
+        <select name="category_id" id="categories">
+            <% carparts.forEach(carpart=>{ %>
+                <% if(carpart.id===carpartItem.category_id){%>
+                    <option value="<%=carpart.id %>" selected>
+                        <%=carpart.category%>
+                    </option>
+                    <%} else{%>
+                        <option value="<%=carpart.id %>">
+                            <%=carpart.category%>
+                        </option>
+                        <% }}) %>
+
+        </select>
+
+        <label for="car-part-item">Item: </label>
+        <input type="text" id="car-part-item" name="item" value="<%=carpartItem.item%>">
+        <br>
+        <label for="car-part-item-description">Description:</label>
+        <textarea name="description" id="car-part-item-description"><%=carpartItem.description%></textarea>
+        <br>
+        <button type="submit">Update car part item</button>
+    </form>
+</body>
+
+</html>
