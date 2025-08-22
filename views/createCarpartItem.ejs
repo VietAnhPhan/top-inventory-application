@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%=title%>
+    </title>
+</head>
+
+<body>
+    <h1>
+        <%=title%>
+    </h1>
+    <form action="/car-part-item/create" method="post">
+        <label for="car-part-category">Car part category</label>
+        <select name="category_id" id="car-part-category">
+            <% categories.forEach(category=>{ %>
+                <option value="<%=category.id%>">
+                    <%=category.category%>
+                </option>
+                <% }) %>
+        </select>
+        <label for="car-part-item">Item: </label>
+        <input type="text" id="car-part-item" name="item">
+        <br>
+        <label for="car-part-item__description">Description:</label>
+        <textarea name="description" id="car-part-item__description"></textarea>
+        <br>
+        <button type="submit">Create new car part item</button>
+    </form>
+</body>
+
+</html>

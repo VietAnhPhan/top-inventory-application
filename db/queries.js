@@ -17,6 +17,14 @@ async function getCartpartByID(id) {
   return rows[0];
 }
 
+async function getAllCarpartCategories() {
+  const { rows } = await pool.query(
+    "SELECT id, category FROM car_parts_categories WHERE is_active = true"
+  );
+
+  return rows;
+}
+
 async function getAllCarpartsItems() {
   const { rows } = await pool.query("SELECT * FROM car_parts_items");
 
@@ -47,6 +55,13 @@ async function createCarpart(carpart) {
   );
 }
 
+async function createCarpartItem(carpartItem) {
+  await pool.query(
+    "INSERT INTO car_parts_items (category_id, item, description) VALUES (($1), ($2), ($3))",
+    [carpartItem.category_id, carpartItem.item, carpartItem.description]
+  );
+}
+
 async function deleteCarpartByID(id) {
   await pool.query("DELETE FROM car_parts_categories WHERE id = ($1)", [id]);
 }
@@ -67,4 +82,6 @@ module.exports = {
   updateCarpartByID,
   getAllCarpartsItems,
   getCarpartItemByID,
+  createCarpartItem,
+  getAllCarpartCategories,
 };
