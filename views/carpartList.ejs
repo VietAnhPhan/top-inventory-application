@@ -15,22 +15,45 @@
     </h1>
     <a href="/car-part/create">Create new car part</a> |
     <a href="/">Back to home</a>
-    <ul>
-        <% carparts.forEach(carpart=> { %>
-            <li>
-                <a href="/car-part/<%=carpart.id%>">
-                    <%=carpart.category %>
-                </a>
-                <form action="/car-part/delete/" method="post">
-                    <input type="number" value="<%=carpart.id%>" hidden="true" name="carpartID">
-                    <button type="submit">Delete</button>
-                </form>
+    <% const activeCarparts=carparts.filter(carpart=> carpart.is_active===true)
+        const deletedCarparts = carparts.filter(carpart=> carpart.is_active === false)
+        %>
 
-                <a href="/car-part/edit/<%=carpart.id%>">Edit</a>
+        <ul>
+            <% activeCarparts.forEach(carpart=> { %>
+                <li>
+                    <a href="/car-part/<%=carpart.id%>">
+                        <%=carpart.category %>
+                    </a>
+                    <form action="/car-part/delete/" method="post">
+                        <input type="number" value="<%=carpart.id%>" hidden="true" name="carpartID">
+                        <button type="submit">Delete</button>
+                    </form>
 
-            </li>
-            <%}); %>
-    </ul>
+                    <a href="/car-part/edit/<%=carpart.id%>">Edit</a>
+
+                </li>
+                <%}); %>
+        </ul>
+        <hr>
+
+        <ul>
+            <% deletedCarparts.forEach(carpart=> { %>
+                <li>
+                    <a href="/car-part/<%=carpart.id%>">
+                        <%=carpart.category %>
+                    </a>
+                    <form action="/car-part/restore/" method="post">
+                        <input type="number" value="<%=carpart.id%>" hidden="true" name="id">
+                        <button type="submit">Restore</button>
+                    </form>
+
+
+
+                </li>
+                <%}); %>
+        </ul>
+
 </body>
 
 </html>

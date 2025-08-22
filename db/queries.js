@@ -63,7 +63,17 @@ async function createCarpartItem(carpartItem) {
 }
 
 async function deleteCarpartByID(id) {
-  await pool.query("DELETE FROM car_parts_categories WHERE id = ($1)", [id]);
+  await pool.query(
+    "UPDATE car_parts_categories SET is_active = false WHERE id = ($1)",
+    [id]
+  );
+}
+
+async function restoreCarpartByID(id) {
+  await pool.query(
+    "UPDATE car_parts_categories SET is_active = true WHERE id = ($1)",
+    [id]
+  );
 }
 
 async function updateCarpartByID(carpart) {
@@ -105,6 +115,7 @@ module.exports = {
   getCartpartByID,
   getAllCarparts,
   deleteCarpartByID,
+  restoreCarpartByID,
   updateCarpartByID,
   getAllCarpartsItems,
   getCarpartItemByID,

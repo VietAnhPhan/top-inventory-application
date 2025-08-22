@@ -7,6 +7,7 @@ carpartRouter.get("/create", carpartController.createcartpartGet);
 carpartRouter.post("/create", carpartController.createcartpartPost);
 
 carpartRouter.post("/delete", carpartController.deletecarpartByID);
+carpartRouter.post("/restore", carpartController.restoreCarpartByID);
 
 carpartRouter.post("/update", carpartController.updatecarpartByID);
 
