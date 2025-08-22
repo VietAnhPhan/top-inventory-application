@@ -1,59 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
+<%- include('header', {title:title}) %>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        <%=title%>
-    </title>
-</head>
+    <body>
+        <%- include('bgImage', {title: title}) %>
+        <div class="container">
+            <h1>
+                <%=title%>
+            </h1>
+            <a href="/car-part/create" class="menu__item">Create auto part</a>
+            <a href="/" class="menu__item">Back to home</a>
+            <% const activeCarparts=carparts.filter(carpart=> carpart.is_active===true)
+                const deletedCarparts = carparts.filter(carpart=> carpart.is_active === false)
+                %>
 
-<body>
-    <h1>
-        <%=title%>
-    </h1>
-    <a href="/car-part/create">Create new car part</a> |
-    <a href="/">Back to home</a>
-    <% const activeCarparts=carparts.filter(carpart=> carpart.is_active===true)
-        const deletedCarparts = carparts.filter(carpart=> carpart.is_active === false)
-        %>
+                <ul>
+                    <% activeCarparts.forEach(carpart=> { %>
+                        <li>
+                            <div class="flex">
+                                <a href="/car-part/<%=carpart.id%>" class="category__text">
+                                    <%=carpart.category %>
+                                </a>
+                                <div class="controller flex">
+                                    <form action="/car-part/delete/" method="post">
+                                        <input type="number" value="<%=carpart.id%>" hidden="true" name="carpartID">
+                                        <button type="submit" class="delete__btn">Delete</button>
+                                    </form>
+                                    <a href="/car-part/edit/<%=carpart.id%>" class="edit__btn">Edit</a>
+                                </div>
+                            </div>
+                        </li>
+                        <%}); %>
+                </ul>
+                <hr>
 
-        <ul>
-            <% activeCarparts.forEach(carpart=> { %>
-                <li>
-                    <a href="/car-part/<%=carpart.id%>">
-                        <%=carpart.category %>
-                    </a>
-                    <form action="/car-part/delete/" method="post">
-                        <input type="number" value="<%=carpart.id%>" hidden="true" name="carpartID">
-                        <button type="submit">Delete</button>
-                    </form>
-
-                    <a href="/car-part/edit/<%=carpart.id%>">Edit</a>
-
-                </li>
-                <%}); %>
-        </ul>
-        <hr>
-
-        <ul>
-            <% deletedCarparts.forEach(carpart=> { %>
-                <li>
-                    <a href="/car-part/<%=carpart.id%>">
-                        <%=carpart.category %>
-                    </a>
-                    <form action="/car-part/restore/" method="post">
-                        <input type="number" value="<%=carpart.id%>" hidden="true" name="id">
-                        <button type="submit">Restore</button>
-                    </form>
+                <ul>
+                    <% deletedCarparts.forEach(carpart=> { %>
+                        <li>
+                            <div class="flex">
+                                <a href="/car-part/<%=carpart.id%>" class="category__text">
+                                    <%=carpart.category %>
+                                </a>
+                                <form action="/car-part/restore/" method="post">
+                                    <input type="number" value="<%=carpart.id%>" hidden="true" name="id">
+                                    <button type="submit">Restore</button>
+                                </form>
+                            </div>
 
 
 
-                </li>
-                <%}); %>
-        </ul>
+                        </li>
+                        <%}); %>
+                </ul>
+        </div>
+    </body>
 
-</body>
-
-</html>
+    </html>

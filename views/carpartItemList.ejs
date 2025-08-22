@@ -1,54 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
+<%- include('header', {title:title}) %>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        <%=title%>
-    </title>
-</head>
+    <body>
+        <%- include('bgImage', {title: title}) %>
+        <div class="container">
+            <h1>
+                <%=title%>
+            </h1>
+            <a class="menu__item" href="/car-part-item/create">Create auto part item</a>
+            <a class="menu__item" href="/">Back to home</a>
+            <% const activeItems=carpartItems.filter(carpartItem=> carpartItem.is_active===true)
+                const deletedItems=carpartItems.filter(carpartItem=> carpartItem.is_active===false)
+                %>
+                <ul>
+                    <% activeItems.forEach(carpartItem=> { %>
+                        <li class="flex">
+                            <a class="item__text" href="/car-part-item/<%=carpartItem.id%>">
+                                <%=carpartItem.item %>
+                            </a>
+                            <div class="controller flex">
+                                <form action="/car-part-item/delete/" method="post">
+                                    <input type="number" value="<%=carpartItem.id%>" hidden="true" name="id">
+                                    <button class="delete__btn" type="submit">Delete</button>
+                                </form>
+                                <a class="edit__btn" href="/car-part-item/edit/<%=carpartItem.id%>">Edit</a>
+                            </div>
+                        </li>
+                        <%}); %>
+                </ul>
+                <hr>
+                <ul>
+                    <% deletedItems.forEach(carpartItem=> { %>
+                        <li class="flex">
+                            <a class="item__text" href="/car-part-item/<%=carpartItem.id%>">
+                                <%=carpartItem.item %>
+                            </a>
+                            <form action="/car-part-item/restore/" method="post">
+                                <input type="number" value="<%=carpartItem.id%>" hidden="true" name="id">
+                                <button type="submit">Restore</button>
+                            </form>
+                        </li>
+                        <%}); %>
+                </ul>
+        </div>
+    </body>
 
-<body>
-    <h1>
-        <%=title%>
-    </h1>
-    <a href="/car-part-item/create">Create new car part item</a> |
-    <a href="/">Back to home</a>
-    <% const activeItems=carpartItems.filter(carpartItem=> carpartItem.is_active===true)
-
-        const deletedItems=carpartItems.filter(carpartItem=> carpartItem.is_active===false)
-        %>
-        <ul>
-            <% activeItems.forEach(carpartItem=> { %>
-                <li>
-                    <a href="/car-part-item/<%=carpartItem.id%>">
-                        <%=carpartItem.item %>
-                    </a>
-                    <form action="/car-part-item/delete/" method="post">
-                        <input type="number" value="<%=carpartItem.id%>" hidden="true" name="id">
-                        <button type="submit">Delete</button>
-                    </form>
-
-                    <a href="/car-part-item/edit/<%=carpartItem.id%>">Edit</a>
-
-                </li>
-                <%}); %>
-        </ul>
-        <hr>
-        <ul>
-            <% deletedItems.forEach(carpartItem=> { %>
-                <li>
-                    <a href="/car-part-item/<%=carpartItem.id%>">
-                        <%=carpartItem.item %>
-                    </a>
-                    <form action="/car-part-item/restore/" method="post">
-                        <input type="number" value="<%=carpartItem.id%>" hidden="true" name="id">
-                        <button type="submit">Restore</button>
-                    </form>
-                </li>
-                <%}); %>
-        </ul>
-</body>
-
-</html>
+    </html>

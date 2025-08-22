@@ -1,27 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
+<%- include('header', {title:title}) %>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        <%=title%>
-    </title>
-</head>
+    <body>
+        <%- include('bgImage', {title: title}) %>
+        <div class="container">
+            <h1>
+                <%=title%>
+            </h1>
+            <a class="menu__item" href="/car-part/all">Back to list</a>
+            <a class="menu__item" href="/">Back to home</a>
+            <form action="/car-part/create" method="post" class="form__create">
+                <div class="inputs">
+                    <label for="car-part">Car part: </label>
+                    <input type="text" id="car-part" name="car_part">
 
-<body>
-    <h1>
-        <%=title%>
-    </h1>
-    <form action="/car-part/create" method="post">
-        <label for="car-part">Car part: </label>
-        <input type="text" id="car-part" name="car_part">
-        <br>
-        <label for="car-part__description">Description:</label>
-        <textarea name="car_partDescription" id="car-part__description"></textarea>
-        <br>
-        <button type="submit">Create new car part</button>
-    </form>
-</body>
+                    <label for="car-part__description">Description:</label>
+                    <textarea name="car_partDescription" id="car-part__description" cols="60" rows="10"></textarea>
+                </div>
+                <br>
+                <button class="submit__btn" type="submit">Create auto part</button>
+            </form>
+        </div>
+    </body>
 
-</html>
+    </html>

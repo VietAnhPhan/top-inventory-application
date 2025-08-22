@@ -4,7 +4,7 @@ async function getAllCarpartsItems(req, res) {
   const carpartItems = await db.getAllCarpartsItems();
 
   res.render("carpartItemList", {
-    title: "Car part item list",
+    title: "Auto part item list",
     carpartItems: carpartItems,
   });
 }
@@ -16,7 +16,7 @@ async function getCarpartItemByID(req, res) {
   console.log(carpartItem);
 
   res.render("carpartItemDetails", {
-    title: "Car part item details",
+    title: "Auto part item details",
     carpartItem: carpartItem,
   });
 }
@@ -38,7 +38,7 @@ async function createCarpartItemPost(req, res) {
 async function createCarpartItemGet(req, res) {
   const categories = await db.getAllCarpartCategories();
   res.render("createCarpartItem", {
-    title: "Create new car part item",
+    title: "Create auto part item",
     categories: categories,
   });
 }
@@ -50,7 +50,7 @@ async function editcarpartItemByIDGet(req, res) {
   console.log(carpartItem);
 
   res.render("carpartItemEdit", {
-    title: "Edit Car part item",
+    title: "Edit Auto part item",
     carpartItem: carpartItem,
     carparts: carparts,
   });

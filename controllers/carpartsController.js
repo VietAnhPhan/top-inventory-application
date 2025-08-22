@@ -1,7 +1,7 @@
 const db = require("../db/queries");
 
 function createcartpartGet(req, res) {
-  res.render("createCarpart", { title: "Create Car Part" });
+  res.render("createCarpart", { title: "Create auto part" });
 }
 
 async function createcartpartPost(req, res) {
@@ -28,7 +28,7 @@ async function getcartpartByID(req, res) {
 async function getAllcartparts(req, res) {
   const carparts = await db.getAllCarparts();
 
-  res.render("carpartList", { title: "All car parts", carparts: carparts });
+  res.render("carpartList", { title: "All auto parts", carparts: carparts });
 }
 
 async function deletecarpartByID(req, res) {

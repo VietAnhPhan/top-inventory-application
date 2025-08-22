@@ -1,30 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        <%=title%>
-    </title>
-</head>
+<%- include('header', {title:title}) %>
 
 <body>
-    <h1>
-        <%=title%>
-    </h1>
-    <ul>
-        <li>
-            Car part: <%=carpart.category%>
-
-        </li>
-        <li>
-            Description: <%=carpart.description%>
-        </li>
-        <li>
-            Created at: <%=carpart.created_at%>
-        </li>
-    </ul>
+    <%- include('bgImage', {title: title}) %>
+    <div class="container">
+        <h1>
+            <%=title%>
+        </h1>
+        <a class="menu__item" href="/car-part/all">Back to list</a>
+        <ul>
+            <li>
+                Category: <%=carpart.category%>
+            </li>
+            <li>
+                Description: <%=carpart.description%>
+            </li>
+            <li>
+                Created at: <%=carpart.created_at%>
+            </li>
+        </ul>
+    </div>
 </body>
 
 </html>

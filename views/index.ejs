@@ -1,31 +1,34 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
-        <%=title%>
+        <%#title%>
     </title>
-</head>
+</head> -->
+<%- include('header', {title: title}) %>
 
-<body>
-    <h1>
-        <%=title%>
-    </h1>
-    <a href="/car-part/create">Create new car part</a> |
-    <a href="/car-part/all">View all car parts</a> |
-    <a href="/car-part-item/create">Create new car part Item</a> |
-    <a href="/car-part-item/all">View all car parts items</a>
-    <ul>
-        <% categoriesWithItems.forEach(category=> { %>
-            <li>
+    <body>
+        <%- include('bgImage', {title: title}) %>
+        <div class="container">
+            <h1>
+                <%=title%>
+            </h1>
+            <a class="menu__item" href="/car-part/create">Create auto part</a>
+            <a class="menu__item" href="/car-part/all">View all auto parts</a>
+            <a class="menu__item" href="/car-part-item/create">Create auto part Item</a>
+            <a class="menu__item" href="/car-part-item/all">View all auto parts items</a>
+            <ul>
+                <% categoriesWithItems.forEach(category=> { %>
+                    <li>
+                        <%=category.category %>
+                            : <%=category.item %>
+                    </li>
+                    <%}); %>
+            </ul>
+        </div>
+    </body>
 
-                <%=category.category %>
-                    : <%=category.item %>
-            </li>
-            <%}); %>
-    </ul>
-</body>
-
-</html>
+    </html>
